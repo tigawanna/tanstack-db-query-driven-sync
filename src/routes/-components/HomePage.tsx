@@ -7,8 +7,9 @@ export function HomePage() {
   const { data, isLoading } = useLiveQuery((q) =>
     q
       .from({ todos: todosCollection })
-      .innerJoin({ users: usersCollection }, ({ todos, users }) => eq(todos.userId, users.id))
+      .leftJoin({ users: usersCollection }, ({ todos, users }) => eq(todos.userId, users.id))
       .select(({ todos, users }) => ({ ...todos, user: users }))
+      .orderBy(({ todos }) => todos.id, "asc")
   );
   if (isLoading) {
     return (
@@ -40,6 +41,9 @@ export function HomePage() {
                     </h3>
                     <span className="text-xs font-mono bg-muted text-muted-foreground px-2 py-1 rounded">
                       ID: {todo.id}
+                    </span>{" "}
+                    <span className="text-xs font-mono bg-muted text-muted-foreground px-2 py-1 rounded">
+                      Expected user_id: {todo.userId}
                     </span>
                   </div>
                   <p className="text-base text-foreground mb-3">{todo.todo}</p>
@@ -47,16 +51,22 @@ export function HomePage() {
               </div>
 
               <div className="flex items-center gap-2 pt-3 border-t border-border">
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="text-muted-foreground">Assigned to:</span>
-                  <span className="font-semibold text-foreground">
-                    {todo.user.firstName} {todo.user.lastName}
-                  </span>
-                  <span className="text-muted-foreground text-xs">({todo.user.email})</span>
-                  <span className="text-xs font-mono bg-muted text-muted-foreground px-2 py-0.5 rounded ml-2">
-                    User ID: {todo.user.id}
-                  </span>
-                </div>
+                {todo.user ? (
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-muted-foreground">Assigned to:</span>
+                    <span className="font-semibold text-foreground">
+                      {todo.user.firstName} {todo.user.lastName}
+                    </span>
+                    <span className="text-muted-foreground text-xs">({todo.user.email})</span>
+                    <span className="text-xs font-mono bg-muted text-muted-foreground px-2 py-0.5 rounded ml-2">
+                      User ID: {todo.user.id}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-muted-foreground italic">Unassigned</span>
+                  </div>
+                )}
               </div>
             </li>
           ))}
