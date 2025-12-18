@@ -10,14 +10,14 @@ export function Siteicon({ size }: SiteiconProps) {
       viewBox="0 0 32 32" 
       xmlns="http://www.w3.org/2000/svg"
       xmlSpace="preserve"
-      className="text-foreground"
+      className="stroke-primary"
     >
       <style type="text/css">
         {`
-          .pictogram_een{fill:hsl(var(--color-primary));}
-          .pictogram_twee{fill:hsl(var(--color-primary));}
-          .pictogram_vijf{fill:hsl(var(--color-primary));}
-          .pictogram_zes{fill:hsl(var(--color-primary));}
+          .pictogram_een{fill:currentColor;}
+          .pictogram_twee{fill:currentColor;}
+          .pictogram_vijf{fill:currentColor;}
+          .pictogram_zes{fill:currentColor;}
         `}
       </style>
       <g>
