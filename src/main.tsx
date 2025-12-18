@@ -40,7 +40,6 @@ export const router = createRouter({
   defaultNotFoundComponent: () => <RouterNotFoundComponent />,
   defaultErrorComponent: ({ error }) => <RouterErrorComponent error={error} />,
   context: {
-    pb: undefined!, // We'll inject this when we render
     queryClient,
     viewer: undefined,
   },
