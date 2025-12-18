@@ -16,7 +16,7 @@ export const usersCollection = createCollection(
     queryFn: async (ctx: { meta?: { loadSubsetOptions?: { where?: unknown } } }) => {
       // Check if we have specific user IDs to fetch (from joins)
       const { loadSubsetOptions } = ctx.meta || {};
-      
+      console.log("🔄 Fetching users with context:", loadSubsetOptions);
       if (loadSubsetOptions?.where) {
         // Parse the where clause to get specific user IDs
         // This is called when todos collection joins with users
@@ -26,7 +26,7 @@ export const usersCollection = createCollection(
       }
       
       // Default: fetch all users
-      const users = await UserAPI.getAll(50, 0);
+      const users = await UserAPI.getAll(10, 0);
       return users;
     },
     queryClient,

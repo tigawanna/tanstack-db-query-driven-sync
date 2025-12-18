@@ -1,17 +1,25 @@
-import { todosCollection, usersCollection } from "@/data-access-layer";
 import { useLiveQuery } from "@tanstack/react-db";
 import { eq } from "@tanstack/db";
+import { todosCollection } from "@/data-access-layer/collections/todos-collection";
+import { usersCollection } from "@/data-access-layer/collections/users-collection";
 
 export function HomePage() {
-  const { data } = useLiveQuery((q) =>
+  const { data, isLoading } = useLiveQuery((q) =>
     q
       .from({ todos: todosCollection })
-      .innerJoin(
-        { users: usersCollection },
-        ({ todos, users }) => eq(todos.userId, users.id)
-      )
+      .innerJoin({ users: usersCollection }, ({ todos, users }) => eq(todos.userId, users.id))
       .select(({ todos, users }) => ({ ...todos, user: users }))
   );
+  if (isLoading) {
+    return (
+      <div className="flex h-full min-h-screen w-full items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin text-4xl">⏳</div>
+          <p className="mt-4 text-muted-foreground">Loading todos...</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       data-test="homepage"
@@ -23,12 +31,13 @@ export function HomePage() {
           {data?.map((todo) => (
             <li
               key={todo.id}
-              className="border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-all bg-card"
-            >
+              className="border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-all bg-card">
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <h3 className="text-lg font-bold">{todo.completed ? "✓ Completed" : "○ Pending"}</h3>
+                    <h3 className="text-lg font-bold">
+                      {todo.completed ? "✓ Completed" : "○ Pending"}
+                    </h3>
                     <span className="text-xs font-mono bg-muted text-muted-foreground px-2 py-1 rounded">
                       ID: {todo.id}
                     </span>
@@ -36,7 +45,7 @@ export function HomePage() {
                   <p className="text-base text-foreground mb-3">{todo.todo}</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center gap-2 pt-3 border-t border-border">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-muted-foreground">Assigned to:</span>
