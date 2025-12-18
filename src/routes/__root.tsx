@@ -9,7 +9,7 @@ import "@/view-transition/slides-transition.css";
 import "@/view-transition/flip-transition.css";
 import "@/view-transition/vertical-transition.css";
 import "../components/pagination/pagination.css";
-import "./styles.css";
+import "@/index.css";
 
 const searchparams = z.object({
   globalPage: z.number().optional(),

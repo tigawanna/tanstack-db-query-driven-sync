@@ -135,6 +135,9 @@ importers:
       globals:
         specifier: ^16.5.0
         version: 16.5.0
+      react-responsive-pagination:
+        specifier: ^2.12.0
+        version: 2.12.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
@@ -2750,6 +2753,12 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
+
+  react-responsive-pagination@2.12.0:
+    resolution: {integrity: sha512-SvkGjHGzE9XU9K/9TFS2Thqz2dB8wQ3BqYK+sKVHdKc8qeQuffjRynt+q+nISl+DHcos1IlRB/VqWe+N2aaUyw==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   react-smooth@4.0.4:
     resolution: {integrity: sha512-gnGKTpYwqL0Iii09gHobNolvX4Kiq4PKx6eWBCYYix+8cdw+cGo3do906l1NBPKkSWx1DghC1dlWG9L2uGd61Q==}
@@ -5816,6 +5825,12 @@ snapshots:
 
   react-resizable-panels@4.0.7(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
     dependencies:
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
+
+  react-responsive-pagination@2.12.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+    dependencies:
+      prop-types: 15.8.1
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
