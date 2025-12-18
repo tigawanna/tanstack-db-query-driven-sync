@@ -7,10 +7,13 @@
 // TanStack DB Collections
 export { todosCollection } from "./collections/todos-collection";
 export { usersCollection } from "./collections/users-collection";
+export { notesCollection } from "./collections/notes-collection";
+export { collaboratorsCollection } from "./collections/collaborators-collection";
 
 // Models & API
 export { User, UserAPI } from "./source/users";
 export { Todo, TodoAPI } from "./source/todos";
+export { Note, NoteAPI } from "./source/notes";
 
 // HTTP client abstraction
 export { HttpClient, type RequestConfig, type ResponseData } from "../utils/http-client";
