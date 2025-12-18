@@ -1,4 +1,4 @@
-import { Home, Settings, Users, Book } from "lucide-react";
+import { Home, Settings, Users } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -23,11 +23,6 @@ const menuItems = [
     title: "Users",
     icon: Users,
     href: "/users",
-  },
-  {
-    title: "Notes",
-    icon: Book,
-    href: "/notes",
   },
   {
     title: "Settings",

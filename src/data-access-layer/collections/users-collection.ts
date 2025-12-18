@@ -14,18 +14,22 @@ export const usersCollection = createCollection(
     queryKey: ["users"],
     syncMode: "on-demand", // Enable on-demand fetching for joins
     queryFn: async (ctx) => {
-      const { filters, sorts, limit } = parseLoadSubsetOptions(ctx.meta?.loadSubsetOptions);
-      const joinedIds = filters?.[0].value as number[] | undefined;
+      const { filters, sorts, limit } = parseLoadSubsetOptions(ctx?.meta?.loadSubsetOptions);
+      const joinedIds = filters?.[0]?.value as number[] | undefined;
 
-      // Default: fetch all users
-      const users = await UserAPI.getAll(200, 0);
+      // Strategy: Bulk fetch + on-demand fallback to minimize N+1 queries
+      // Example: If we fetch 200 users upfront but 3 todos still reference user IDs > 200,
+      // we only fetch those specific missing users (e.g., 3 extra requests instead of 203 that we'd need before tanstack/db)
+      const users = await UserAPI.getAll(limit || 200, 0);
+      // Identify which joined IDs are missing from our bulk fetch
       const notFoundJoinedIds = joinedIds
-        ? joinedIds.filter(
-            (id) => !users.some((user) => user.id === id)
-          )
+        ? joinedIds.filter((id) => !users.some((user) => user.id === id))
         : [];
-      // If joining, fetch missing users by IDs 
-      // Ideally the item we're joining into already exists in the collection we fetched from the bulk endpoint but just in case, we fetch missing ones here , it will result in N+1 requests but could be mitigated by inreasing the initial bulk limit and hoping most are present
+      console.log(" notFoundJoinedIds:", notFoundJoinedIds);
+      // On-demand fetch: Only retrieve users that weren't in the initial bulk load
+      // This solves the N+1 problem by batching missing items
+      // Trade-off: Allows limited N+1 for edge cases vs. fetching everything upfront
+      // Mitigation: Increase initial bulk limit (200 -> 500) to reduce likelihood in cases where that could apply
       if (notFoundJoinedIds.length > 0) {
         console.log("➕ Fetching missing joined users:", notFoundJoinedIds);
         const fetchedUsers = await Promise.all(
